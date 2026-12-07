@@ -1,0 +1,52 @@
+# Every change to the formula, on its way in and once it is here: installed and tested with Homebrew on Linux, on an
+# Apple silicon Mac and on an Intel Mac, with brew audit and brew style. fontego-cli's release workflow, which writes
+# the formula, tries it the same way before it pushes it.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install it and test it, as people do
+        run: |
+          if [ ! -f Formula/fontego.rb ]; then
+            echo "No formula yet: fontego-cli's release workflow writes it."
+            exit 0
+          fi
+          # On Linux runners Homebrew is there but not on the PATH.
+          command -v brew >/dev/null || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          # Homebrew taps a Git repository: this change, on its own.
+          tap="$RUNNER_TEMP/tap"
+          mkdir "$tap"
+          cp -R Formula "$tap/"
+          git -C "$tap" init -q -b main
+          git -C "$tap" add -A
+          git -C "$tap" -c user.name=ci -c user.email=ci@localhost commit -q -m test
+          brew tap fontego-ai/tap "$tap"
+          brew install fontego-ai/tap/fontego
+          brew test fontego-ai/tap/fontego
+          brew audit --strict --online fontego-ai/tap/fontego
+          brew style fontego-ai/tap
+          fontego --version
