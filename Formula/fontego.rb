@@ -12,23 +12,23 @@ class Fontego < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.3.0/fontego-darwin-arm64"
-      sha256 "e9f25e38ec64415cc9bfbfaf85503c5a34db7187bdc5db92ac418b0c5f1644bb"
+      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.4.0/fontego-darwin-arm64"
+      sha256 "be67fed09a18157a4d5d3be0d17fbef4c2848cecc235b5d97ff3585022a59f33"
     end
     on_intel do
-      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.3.0/fontego-darwin-x64"
-      sha256 "f8c2a6eed0930e33407c112ddc461a624cd79420af85ba81b9c70e36f768c25e"
+      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.4.0/fontego-darwin-x64"
+      sha256 "e6d7a52049c8116acbbdce7804df39953b1ae8b4d241cec96a6611725c4fa94c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.3.0/fontego-linux-arm64"
-      sha256 "dbab39bc331861a972f94f21712c4641d06ce89a092c26ab9122c029b17359a5"
+      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.4.0/fontego-linux-arm64"
+      sha256 "e8f6e4feaf02f2b84147c826d9d71b329ce24a30e793e96604e4606f2cb01e16"
     end
     on_intel do
-      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.3.0/fontego-linux-x64"
-      sha256 "2a24d3db78496ba7125c805b27b51d7ba96ef4e9d284143a57a759fc5b4b01a1"
+      url "https://github.com/fontego-ai/fontego-cli/releases/download/v0.4.0/fontego-linux-x64"
+      sha256 "fac8e715435518aa7b17b0c8fbd7ef65c77ffb1e1f53f7a445e1a8a870638fa2"
     end
   end
 
